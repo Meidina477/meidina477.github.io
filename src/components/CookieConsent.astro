@@ -40,8 +40,20 @@ import { SITE } from '../data/site';
     // Only count visits on the real domain, so previews and local testing never add fake visits.
     var LIVE = ['shabnamlee.com', 'www.shabnamlee.com'].indexOf(location.hostname) !== -1;
 
+    // Our own team's browsers. Opening any page once with ?mr_internal=1 marks the browser
+    // as Moonraker's, and Analytics is never loaded in it, so our checks are not counted as
+    // visitors. ?mr_internal=0 undoes it.
+    var INTERNAL_KEY = 'sl-internal';
+    try {
+      var flag = new URLSearchParams(location.search).get('mr_internal');
+      if (flag === '1') localStorage.setItem(INTERNAL_KEY, '1');
+      if (flag === '0') localStorage.removeItem(INTERNAL_KEY);
+    } catch (e) {}
+    var INTERNAL = false;
+    try { INTERNAL = localStorage.getItem(INTERNAL_KEY) === '1'; } catch (e) {}
+
     function loadAnalytics() {
-      if (loaded || !LIVE) return;
+      if (loaded || !LIVE || INTERNAL) return;
       loaded = true;
       gtag('consent', 'update', { analytics_storage: 'granted' });
       var s = document.createElement('script');
@@ -83,6 +95,27 @@ import { SITE } from '../data/site';
     banner.querySelectorAll('[data-consent]').forEach(function (b) {
       b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
     });
+    // Count how people get in touch: WhatsApp, email, phone, and links through to
+    // The Therapy Intensive. Sent only once Analytics has loaded, so only for visitors who
+    // accepted. The article share buttons (wa.me/?text=, mailto:?subject=) are not contact
+    // and are left out.
+    function contactEvent(href) {
+      if (/^https:\/\/(api\.)?wa\.me\/\d/.test(href) || /^https:\/\/api\.whatsapp\.com\/send\/?\?phone=\d/.test(href)) return 'whatsapp_click';
+      if (/^mailto:[^?]/.test(href)) return 'email_click';
+      if (/^tel:/.test(href)) return 'phone_click';
+      if (/^https?:\/\/(www\.)?thetherapyintensive\.com/.test(href)) return 'intensive_site_click';
+      return null;
+    }
+    document.addEventListener('click', function (e) {
+      if (!loaded || !e.target.closest) return;
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var name = contactEvent(a.getAttribute('href') || '');
+      if (!name) return;
+      var area = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'page';
+      gtag('event', name, { link_url: a.href, link_area: area, transport_type: 'beacon' });
+    });
+
     document.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('[data-cookie-settings]')) {
         banner.hidden = false;

@@ -5,6 +5,7 @@ import { SITE } from '../data/site';
 interface Props {
   eyebrow?: string;
   title: string;
+  opening?: string;
   text?: string;
   image?: ImageMetadata;
   imageAlt?: string;
@@ -17,6 +18,7 @@ interface Props {
 const {
   eyebrow,
   title,
+  opening,
   text,
   image,
   imageAlt = '',
@@ -31,6 +33,7 @@ const {
     <div class="copy">
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h1 set:html={title} />
+      {opening && <p class="lead">{opening}</p>}
       {text && <p class="lead" set:html={text} />}
       <slot />
       {(cta || secondary) && (

@@ -15,6 +15,7 @@ interface Props {
   title: string;
   subtitle?: string;
   eyebrow?: string;
+  opening?: string;
   text?: string;
   image: ImageMetadata;
   imageAlt?: string;
@@ -29,6 +30,7 @@ const {
   title,
   subtitle,
   eyebrow,
+  opening,
   text,
   image,
   imageAlt = '',
@@ -55,6 +57,7 @@ const hasLower = Astro.slots.has('default');
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h1 set:html={title} />
       {subtitle && <p class="subtitle serif" set:html={subtitle} />}
+      {opening && <p class="intro">{opening}</p>}
       {layout !== 'bottom' && text && <p class="intro" set:html={text} />}
       {layout === 'center' && cta && <div class="actions"><a href={cta.href} class="btn btn-light">{cta.label}</a></div>}
     </div>

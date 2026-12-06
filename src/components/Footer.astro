@@ -19,6 +19,16 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
+      <nav class="jakarta" aria-labelledby="footer-jakarta-heading">
+        <h2 id="footer-jakarta-heading">Therapy in Jakarta</h2>
+        <ul>
+          <li><a href="/therapist-in-jakarta/">Therapist in Jakarta</a></li>
+          <li><a href="/english-speaking-therapist-jakarta/">English-speaking therapist in Jakarta</a></li>
+          <li><a href="/marriage-counseling-jakarta/">Marriage counselling in Jakarta</a></li>
+          <li><a href="/discernment-counselling/">Discernment counselling</a></li>
+        </ul>
+      </nav>
+
       <div class="visit">
         <span class="eyebrow">In-person, Jakarta</span>
         <p>{SITE.address}</p>
@@ -51,6 +61,15 @@ const year = new Date().getFullYear();
   .site-footer { padding-block: clamp(56px, 7vw, 88px) 32px; font-size: 0.95rem; }
   .top { display: grid; gap: 48px; grid-template-columns: 1fr; }
   @media (min-width: 860px) { .top { grid-template-columns: 1fr 380px; justify-content: space-between; } }
+  @media (min-width: 860px) and (max-width: 1099px) {
+    .top { grid-template-areas: "brand visit" "jakarta visit"; }
+    .brand { grid-area: brand; } .jakarta { grid-area: jakarta; } .visit { grid-area: visit; }
+  }
+  @media (min-width: 1100px) { .top { grid-template-columns: 1fr auto 380px; gap: 48px 64px; } }
+  .jakarta h2 { color: var(--white); font-size: clamp(1.6rem, 2.4vw, 2rem); margin: 0 0 1rem; }
+  .jakarta ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .jakarta a { color: var(--white); font-size: 1.05rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .jakarta a:hover { opacity: 0.75; }
   .brand p { margin: 20px 0 24px; max-width: 52ch; font-size: 1.05rem; color: var(--white); }
   .social { display: flex; gap: 14px; list-style: none; padding: 0; margin: 40px 0 0; }
   .social a { display: grid; place-items: center; width: 34px; height: 34px; margin-left: -6px; color: var(--white); border-radius: 6px; transition: opacity 0.2s; }

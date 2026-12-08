@@ -65,6 +65,7 @@ const sources = ['Google', 'AI search (Claude, ChatGPT, etc.)', 'Instagram', 'IF
       <div id="form">
         <div class="form-error" role="alert" hidden>
           Sorry, something went wrong sending your enquiry. Please try again, or message us on <a href="https://wa.me/6287772310257">WhatsApp</a>.
+          <small class="form-error-detail" hidden></small>
         </div>
 
         <form action={`https://formsubmit.co/${SITE.email}`} method="post" class="enquiry" data-endpoint={`https://formsubmit.co/ajax/${SITE.email}`} novalidate>
@@ -162,6 +163,7 @@ const sources = ['Google', 'AI search (Claude, ChatGPT, etc.)', 'Instagram', 'IF
   // without it, the normal form post still works.
   const form = document.querySelector<HTMLFormElement>('.enquiry')!;
   const errorBox = document.querySelector<HTMLElement>('.form-error')!;
+  const errorDetail = errorBox.querySelector<HTMLElement>('.form-error-detail')!;
   const btn = form.querySelector<HTMLButtonElement>('.submit')!;
   const openedAt = Date.now();
 
@@ -207,7 +209,10 @@ const sources = ['Google', 'AI search (Claude, ChatGPT, etc.)', 'Instagram', 'IF
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Send failed');
       location.href = '/thank-you/';
-    } catch {
+    } catch (err) {
+      // Show FormSubmit's own reason (e.g. the form still needs activating) so failures can be diagnosed.
+      errorDetail.textContent = `Details: ${err instanceof Error ? err.message : String(err)}`;
+      errorDetail.hidden = false;
       errorBox.hidden = false;
       errorBox.scrollIntoView({ block: 'center' });
       btn.disabled = false;
@@ -278,4 +283,6 @@ const sources = ['Google', 'AI search (Claude, ChatGPT, etc.)', 'Instagram', 'IF
   .small a { color: var(--green); }
   .form-error { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fbeaea; color: #7a1c16; font-size: 0.93rem; }
   .form-error[hidden] { display: none; }
+  .form-error-detail { display: block; margin-top: 6px; font-size: 0.8rem; opacity: 0.8; }
+  .form-error-detail[hidden] { display: none; }
 </style>

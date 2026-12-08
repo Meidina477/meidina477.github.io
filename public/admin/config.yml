@@ -157,3 +157,4 @@ collections:
           - { name: youtubeId, label: "YouTube video code", widget: string, hint: "The letters after watch?v= in the video's address." }
           - { name: address, label: "Office address", widget: string }
           - { name: internationalPricing, label: "International pricing link", widget: string }
+          - { name: enquiryForm, label: "Enquiry form link (portal)", widget: string, required: false, hint: "The {enquiry form} link from the portal: https://portal.shabnamlee.com/enquiry#book~CODE. When set, the booking page shows this form. Leave empty to use the old email form." }

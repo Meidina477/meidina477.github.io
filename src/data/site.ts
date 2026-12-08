@@ -39,10 +39,10 @@ export const NAV: NavItem[] = [
     children: [
       { label: 'IFS', href: '/ifs/' },
       { label: 'RLT', href: '/rlt/' },
-      { label: 'ACT Therapy', href: '/act-therapy/' },
-      { label: 'Gottman', href: '/gottman/' },
-      { label: 'Perinatal Mental Health', href: '/perinatal-health/' },
       { label: 'Brainspotting', href: '/brainspotting/' },
+      { label: 'Gottman', href: '/gottman/' },
+      { label: 'ACT Therapy', href: '/act-therapy/' },
+      { label: 'Perinatal Mental Health', href: '/perinatal-health/' },
     ],
   },
   {
